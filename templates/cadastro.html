@@ -1,0 +1,30 @@
+{%extends "template.html"%} 
+{%block title%}Login {%endblock%}
+
+{% block content %}
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+              <p>{{ msg }}</p>  
+            {%endfor%}
+        {%endif%}
+    {%endwith%}
+
+    {% if erros: %}
+        {% for e in erros: %}
+            {{ e }}
+        {% endfor%}
+    {% endif %}
+
+<form action="#" method="POST">
+    <label for="name">email: </label>
+    <input type="email" name="email" value="{{ email if email }}">
+
+    <label for="password">Senha: </label>
+    <input type="password" name="password">
+
+    <input type="submit" value="enviar">
+</form>
+
+{%endblock%}
